@@ -17,7 +17,6 @@
 }
 
 .cover-well {
-  background-color: var(--color-surface-paper);
   height: 312px;
   border-radius: var(--radius-card);
   display: flex;
