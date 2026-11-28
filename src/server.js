@@ -1,6 +1,9 @@
 import express, { json } from "express"
 import mysql from "mysql2"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const pool = mysql.createPool({
     "host": "localhost",
@@ -32,18 +35,18 @@ function validateData(input) {
     return true
 }
 
-app.use(express.static(process.cwd()))
+app.use(express.static(__dirname))
 
 app.get("/", (req,res) => {
-    res.sendFile(path.join(fileURLToPath(import.meta.url), "..", "html", "index.html"))
+    res.sendFile(path.join(__dirname, "html", "index.html"))
 })
 
 app.get("/catalog", (req,res) => {
-    res.sendFile(path.join(process.cwd(), "html", "catalog.html"))
+    res.sendFile(path.join(__dirname, "html", "catalog.html"))
 })
 
 app.get("/add", (req,res) => {
-    res.sendFile(path.join(process.cwd(), "html", "add-book.html"))
+    res.sendFile(path.join(__dirname, "html", "add-book.html"))
 })
 
 app.get("/books", (req,res) => {
@@ -55,7 +58,7 @@ app.get("/books", (req,res) => {
 app.get("/catalog/:id", async (req,res) => {
     const id = Number(req.params.id)
     const book = await getBookById(id)
-    res.sendFile(path.join(process.cwd(), "html", "book-details.html"))    
+    res.sendFile(path.join(__dirname, "html", "book-details.html"))    
 })
 
 app.get("/books/:id", (req,res) => {
@@ -204,7 +207,7 @@ app.put("/books/:id", async (req, res) => { // replaces an entire resource
 })
 
 app.use((req,res, next) => {
-    res.status(404).sendFile(path.join(process.cwd(), "html", "404.html"))
+    res.status(404).sendFile(path.join(__dirname, "html", "404.html"))
 })
 
 app.listen(port, () => {
