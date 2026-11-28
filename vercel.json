@@ -7,20 +7,21 @@
             "includeFiles": ["src/html/**", "src/css/**", "src/js/**", "src/assets/**"]
         }
     }],
+    "rewrites": [{
+        "source": "/",
+        "destination": "/html/index.html"
+    }, {
+        "source": "/catalog",
+        "destination": "/html/catalog.html"
+    }, {
+        "source": "/catalog/:id",
+        "destination": "/html/book-details.html"
+    }, {
+        "source": "/add",
+        "destination": "/html/add-book.html"
+    }],
     "routes": [{
-        "src": "/",
-        "dest": "/html/index.html"
-    }, {
-        "src": "/catalog",
-        "dest": "/html/catalog.html"
-    }, {
-        "src": "/catalog/(.*)",
-        "dest": "/html/book-details.html"
-    }, {
-        "src": "/add",
-        "dest": "/html/add-book.html"
-    }, {
         "src": "/(.*)",
-        "dest": "/src/server.js"
+        "destination": "/src/server.js"
     }]
 }
