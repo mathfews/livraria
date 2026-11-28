@@ -9,6 +9,7 @@
     "start": "cd src/ && nodemon server.js"
   },
   "dependencies": {
+    "@supabase/server": "^1.9.2",
     "express": "^5.3.0",
     "mysql2": "^3.24.6",
     "nodemon": "^3.1.14"
