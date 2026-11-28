@@ -8,7 +8,19 @@
         }
     }],
     "routes": [{
-        "src":"/(.*)",
+        "src": "/",
+        "dest": "/html/index.html"
+    }, {
+        "src": "/catalog",
+        "dest": "/html/catalog.html"
+    }, {
+        "src": "/catalog/(.*)",
+        "dest": "/html/book-details.html"
+    }, {
+        "src": "/add",
+        "dest": "/html/add-book.html"
+    }, {
+        "src": "/(.*)",
         "dest": "/src/server.js"
     }]
 }
