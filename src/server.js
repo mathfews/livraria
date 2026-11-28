@@ -35,7 +35,7 @@ function validateData(input) {
 app.use(express.static(process.cwd()))
 
 app.get("/", (req,res) => {
-    res.sendFile(path.join(process.cwd(), "html", "index.html"))
+    res.sendFile(path.join(fileURLToPath(import.meta.url), "..", "html", "index.html"))
 })
 
 app.get("/catalog", (req,res) => {
