@@ -15,10 +15,18 @@ app.use(express.static(__dirname))
 
 const port = 3000
 
-function getBookById(id) {
-    return pool.query("select * from books where id = ?", [id]).then(result => {
-        return result[0][0]
-    })
+async function getBookById(id) {
+    const { data, error } = await supabaseClient
+    .from("books")
+    .select("*")
+    .eq("id", id)
+    .single()
+
+    if (error) {
+        throw new Error(error.message)
+    }
+
+    return data
 }
 
 function validateData(input) {
