@@ -2,8 +2,8 @@ const booksGrid = document.getElementById("booksGrid")
 const bookCardTemplate = document.getElementById("bookCardTemplate")
 
 async function getBooks() {
-    const response = await fetch("http://localhost:3000/books")
-
+    const response = await fetch("/books")
+    
     return await response.json()
 }
 

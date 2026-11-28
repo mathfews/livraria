@@ -1,17 +1,9 @@
 import express, { json } from "express"
-import mysql from "mysql2"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { supabaseClient } from "./js/supabase.js"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-
-const pool = mysql.createPool({
-    "host": "localhost",
-    "port": 3306,
-    "user": "root",
-    "password": "root",
-    "database": "booklib"
-}).promise()
 
 // TODO: migrate password and username to a .env file
 
@@ -48,10 +40,12 @@ app.get("/add", (req,res) => {
     res.sendFile(path.join(__dirname, "html", "add-book.html"))
 })
 
-app.get("/books", (req,res) => {
-    pool.query("select * from books").then(result => {
-        res.json(result[0])
-    })
+app.get("/books", async (req,res) => {
+    const { data, error } = await supabaseClient
+    .from("books")
+    .select("*")
+    if (error) return res.status(500).json({error: error.message})
+    res.json(data)
 })
 
 app.get("/catalog/:id", async (req,res) => {
