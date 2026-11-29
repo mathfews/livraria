@@ -87,8 +87,6 @@ deleteBookCoverImage.addEventListener("error", () => {
 
 await getBookById(id)
     .then(book => {
+        if (book == undefined) {window.location.href = "/404"}
         displayBookDetails(book)
-    })
-    .catch(error => {
-        window.location.href = "/404.html"
     })

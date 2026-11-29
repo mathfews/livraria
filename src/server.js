@@ -20,13 +20,12 @@ async function getBookById(id) {
     .from("books")
     .select("*")
     .eq("id", id)
-    .single()
 
-    if (error) {
-        throw new Error(error.message)
+    if (data.length == 0) {
+        return undefined
     }
 
-    return data
+    return data[0]
 }
 
 function validateData(input) {
@@ -49,17 +48,19 @@ app.get("/add", (req,res) => {
 })
 
 app.get("/books", async (req,res) => {
-    const { data, error } = await supabaseClient
-    .from("books")
-    .select("*")
+    const {data, error} = await supabaseClient
+     .from("books")
+     .select('*')
     if (error) return res.status(500).json({error: error.message})
     res.json(data)
 })
 
 app.get("/catalog/:id", async (req,res) => {
+    let page = "book-details"
     const id = Number(req.params.id)
     const book = await getBookById(id)
-    res.sendFile(path.join(__dirname, "html", "book-details.html"))    
+    if (book == undefined) { page = "404" }
+    res.sendFile(path.join(__dirname, "html", `${page}.html`))
 })
 
 app.get("/books/:id", (req,res) => {
