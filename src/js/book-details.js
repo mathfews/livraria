@@ -59,6 +59,8 @@ async function getBookById(id) {
 }
 
 function displayBookDetails(book) {
+    document.title = `${book.title} — Livraria`
+
     const bookCover = document.querySelector(".book-detail-cover")
     const bookTitle = document.querySelector(".book-detail-heading")
     const bookDescription = document.querySelector(".book-detail-description")
@@ -66,6 +68,7 @@ function displayBookDetails(book) {
     const bookPublisher = document.querySelector(".book-detail-fact-publisher dd")
     const bookPublicationYear = document.querySelector(".book-detail-fact-publication-year dd")
     const bookIsbn = document.querySelector(".book-detail-fact-isbn dd")
+    const pageDetail = document.querySelector("#book-detail")
 
     bookAuthor.textContent = book.author
     bookPublisher.textContent = book.publisher
@@ -79,6 +82,8 @@ function displayBookDetails(book) {
     deleteBookCoverImage.src = book.cover_url
     deleteBookCoverImage.hidden = false
     bookDescription.textContent = book.description
+
+    pageDetail.style.display = "grid"
 }
 
 deleteBookCoverImage.addEventListener("error", () => {

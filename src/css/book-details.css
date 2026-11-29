@@ -394,3 +394,7 @@ section.book-detail {
     flex-basis: auto;
   }
 }
+
+#book-detail {
+  display: none;
+}
